@@ -1,0 +1,17 @@
+
+#!/bin/bash
+
+awk -F',' '
+NR > 1 {
+    hocphi = $4
+    gsub(/[. ]/, "", hocphi)
+
+    if (hocphi + 0 > 1000000) {
+        dem++
+    }
+}
+END {
+    print "So khoa hoc co hoc phi > 1.000.000 la:", dem+0
+}
+' khoahoc.csv
+
